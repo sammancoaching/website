@@ -1,0 +1,77 @@
+// The side panel that links a learning hour to its free video course.
+// Use with .panel. See _includes/video_course_card.html.
+@use "variables" as *;
+
+.video-course-panel {
+  float: right;
+  width: 250px;
+  margin: 0.2rem 0 var(--space-block-gap) 1.25rem;
+  padding: 0;
+  overflow: hidden;
+
+  @media (max-width: $on-medium) {
+    float: none;
+    width: auto;
+    margin: var(--space-block-gap) 0;
+  }
+}
+
+.video-course-panel__thumbnail {
+  position: relative;
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+// Says "video" on the thumbnail without looking like an embedded player.
+.video-course-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--color-overlay-bg);
+  color: var(--color-on-overlay);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.video-course-panel__body {
+  padding: var(--space-panel-padding-compact);
+}
+
+.video-course-panel__title {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.video-course-panel__highlights {
+  display: grid;
+  gap: 4px;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+  }
+}
+
+.video-course-panel__button {
+  width: 100%;
+  justify-content: center;
+}

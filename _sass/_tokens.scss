@@ -99,6 +99,9 @@ $dark-mode-follows-os: false;
   --color-code-bg: #f6f8fa;
   --color-quote-border: var(--brand-light-blue);
 
+  --color-overlay-bg: rgba(15, 37, 55, 0.85);     // labels laid over photos, the same in both themes
+  --color-on-overlay: #fff;
+
   --color-success-bg: #d1f7d1;
   --color-success-border: #a8dba8;
   --color-success-text: #155724;
