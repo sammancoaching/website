@@ -6,7 +6,7 @@ set -euo pipefail
 export PATH="$(ruby -e 'print Gem.bindir'):$PATH"
 
 bundle install
-bundle exec jekyll build
+bundle exec jekyll build -d _site_test
 ruby tests/ruby/calendar_events_test.rb
 python -m pip install -r requirements.txt --quiet
 mkdir -p junit-reports

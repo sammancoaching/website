@@ -2,11 +2,10 @@ import re
 from html import unescape
 from pathlib import Path
 
-SITE = Path("_site")
-
+from built_site import SITE
 
 def read(path):
-    assert path.exists(), f"{path} was not generated. Run 'bundle exec jekyll build' first."
+    assert path.exists(), f"{path} was not generated. Run 'bundle exec jekyll build -d {SITE}' first."
     return path.read_text(encoding="utf-8")
 
 

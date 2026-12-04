@@ -105,6 +105,14 @@ defaults:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+# Jekyll 4 adds the default list above to whatever is listed here.
+# Test output is excluded so a running `jekyll serve` doesn't rebuild on it.
+exclude:
+  - _site_test
+  - tests
+  - .pytest_cache
+  - .approval_tests_temp
+  - junit-reports
 plugins:
   - jekyll-feed
   - jekyll-sitemap

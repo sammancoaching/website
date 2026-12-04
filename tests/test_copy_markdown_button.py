@@ -5,8 +5,10 @@ import re
 
 import pytest
 
+from built_site import SITE
+
 SOURCE = Path('_kata_descriptions/rpg_combat.md')
-BUILT_PAGE = Path('_site/kata_descriptions/rpg_combat.html')
+BUILT_PAGE = SITE / 'kata_descriptions/rpg_combat.html'
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +56,7 @@ def test_page_content_still_renders_once():
 
 
 def test_martian_message_button_copies_the_task_description():
-    html = Path('_site/kata_descriptions/martian_message.html').read_text(encoding='utf-8')
+    html = (SITE / 'kata_descriptions/martian_message.html').read_text(encoding='utf-8')
     blocks = re.findall(r'<script type="text/plain" class="copy-markdown-source">(.*?)</script>', html, flags=re.DOTALL)
     assert len(blocks) == 1
     source = Path('_kata_descriptions/martian_message.md').read_text(encoding='utf-8')

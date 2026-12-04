@@ -3,6 +3,8 @@ from pathlib import Path
 
 import yaml
 
+from built_site import SITE
+
 # Mirrors the pattern in _plugins/connects_index_generator.rb - kept as a
 # separate implementation so this test independently verifies the plugin's
 # behaviour rather than restating it.
@@ -39,8 +41,8 @@ def _connect_activity_slugs():
 
 def test_connect_activity_pages_list_learning_hours_that_use_them():
     for slug in _connect_activity_slugs():
-        page_path = Path("_site/activities/connect") / f"{slug}.html"
-        assert page_path.exists(), f"{page_path} was not generated. Run 'bundle exec jekyll build' first."
+        page_path = (SITE / "activities/connect") / f"{slug}.html"
+        assert page_path.exists(), f"{page_path} was not generated. Run 'bundle exec jekyll build -d {SITE}' first."
         html = page_path.read_text(encoding="utf-8")
 
         expected = _expected_learning_hours_for(slug)

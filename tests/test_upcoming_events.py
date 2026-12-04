@@ -3,6 +3,8 @@ import re
 from pathlib import Path
 from datetime import datetime
 
+from built_site import SITE
+
 def test_upcoming_events():
     """
     Checks that:
@@ -11,8 +13,8 @@ def test_upcoming_events():
     * all links are valid
     """
     
-    events_page_path = Path("_site/society/events/index.html")
-    assert events_page_path.exists(), "The upcoming events page was not generated at _site/society/events/index.html. Run 'bundle exec jekyll build' first."
+    events_page_path = SITE / "society/events/index.html"
+    assert events_page_path.exists(), f"The upcoming events page was not generated at {events_page_path}. Run 'bundle exec jekyll build -d {SITE}' first."
     
     with open(events_page_path, 'r', encoding='utf-8') as f:
         html_content = f.read()
@@ -50,7 +52,7 @@ def test_upcoming_events():
     href_pattern = re.compile(r'href="([^"]+)"')
     links = href_pattern.findall(html_content)
     
-    site_root = Path("_site")
+    site_root = SITE
     
     for link in links:
         # Ignore external links (starting with http or https)
