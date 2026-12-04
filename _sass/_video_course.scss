@@ -179,3 +179,37 @@
     }
   }
 }
+
+// "Learning on your own?" box above the list on a learning hour theme page
+// (_includes/video_course_topic_box.html). The whole box links to the training site's topic page.
+.video-course-topic-box {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-block-gap);
+  align-items: center;
+  margin: 0 0 1.25rem;
+  text-decoration: none;
+
+  &:link,
+  &:visited {
+    color: inherit;
+  }
+
+  @media (max-width: $on-medium) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-course-topic-box__thumbnail {
+  border-radius: var(--radius-content);
+  overflow: hidden;
+}
+
+.video-course-topic-box__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.video-course-topic-box__body p {
+  margin: 0 0 0.6rem;
+}

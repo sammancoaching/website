@@ -3,6 +3,7 @@ layout: homepage
 ---
 
 {{ content }}
+{% include video_course_topic_box.html theme=page.theme %}
 <ul>
 	{% assign themes = site.data.themes | where:"name",page.theme %}
 	{% for theme in themes %}
