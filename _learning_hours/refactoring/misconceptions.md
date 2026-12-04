@@ -5,10 +5,13 @@ kata: tennis
 difficulty: 1
 author: emilybache
 tags:  refactoring
+video_course: refactoring-basics
 ---
 
 
 # Misconceptions about Refactoring
+
+{% include video_course_card.html %}
 
 In this session we talk about what refactoring is and why we do it. We work on improving some names to improve readability.
 

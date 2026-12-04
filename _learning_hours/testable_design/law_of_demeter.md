@@ -6,9 +6,12 @@ kata: fantasy_battle
 difficulty: 3
 author: gregorriegler
 tags: testable_design oop
+video_course: law-of-demeter
 ---
 
 # Identify and Resolve Law of Demeter Violations
+
+{% include video_course_card.html %}
 
 The "Principle of Least Knowledge" is not a law, but rather a principle closely related to "Tell, Don't Ask". 
 It advises against unnecessary communication with unfamiliar entities to avoid excessive coupling. 

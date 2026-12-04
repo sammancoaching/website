@@ -8,9 +8,12 @@ author: neppord
 via: emilybache
 affiliation: ProAgile
 tags:  refactoring testable_design
+video_course: law-of-demeter
 ---
 
 # Mending Law of Demeter Issues with Refactoring Tools
+
+{% include video_course_card.html %}
 
 This learning hour introduces the Law of Demeter and some concrete techniques for tackling code that breaks it.
 

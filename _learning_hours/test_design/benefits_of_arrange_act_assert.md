@@ -6,9 +6,12 @@ difficulty: 1
 author: emilybache
 affiliation: ProAgile
 tags: test_design
+video_course: three-parts-of-a-test
 ---
 
 # Benefits of Arrange - Act - Assert
+
+{% include video_course_card.html %}
 
 This session is an intro to the topic for people who havn't written many test cases before and where the other [Arrange Act Assert](arrange_act_assert.html) learning hour is too big of a step from where they are.
 

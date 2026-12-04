@@ -6,9 +6,12 @@ kata: tennis
 difficulty: 1
 author: emilybache
 tags:  refactoring
+video_course: refactoring-basics
 ---
 
 # Vocabulary for Refactoring aka Extract Method with tools
+
+{% include video_course_card.html %}
 
 It's useful to have a vocabulary for talking about refactoring. It will help you to communicate when doing strong-style pairing or mob programming. In this learning hour we'll learn what refactorings are and the names of some of them. We'll also practice applying Extract Function in order to address a Long Function smell.
 
