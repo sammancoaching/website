@@ -1,11 +1,11 @@
 {%- comment -%} Side panel linking a learning hour to its video course. Needs `video_course` in the page's front matter, naming an entry in _data/video_courses.yml. {%- endcomment -%}
 {%- assign course = site.data.video_courses[page.video_course] -%}
-{%- capture play_icon -%}<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>{%- endcapture -%}
-{%- capture external_link_icon -%}<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9v4H3V5h4"/></svg>{%- endcapture -%}
+{%- capture play_icon -%}{% include video_course_play_icon.html %}{%- endcapture -%}
+{%- capture external_link_icon -%}{% include video_course_external_link_icon.html %}{%- endcapture -%}
 <aside class="panel video-course-panel">
-<a class="video-course-panel__thumbnail" href="{{ course.url }}" target="_blank" rel="noopener">
+<a class="video-course-thumbnail" href="{{ course.url }}" target="_blank" rel="noopener">
 <img src="{{ course.image }}" alt="{{ course.title }} course" loading="lazy">
-<span class="video-course-badge">{{ play_icon }} Video course · ~1 h</span>
+{% include video_course_badge.html %}
 </a>
 <div class="video-course-panel__body">
 <h3 class="video-course-panel__title">{{ course.title }}</h3>

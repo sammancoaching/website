@@ -1,5 +1,6 @@
-// The side panel that links a learning hour to its free video course.
-// Use with .panel. See _includes/video_course_card.html.
+// Video course cards: the side panel on a learning hour (_includes/video_course_card.html)
+// and the compact hover card on pages that list courses (_includes/video_course_hover_card.html).
+// Both use .panel.
 @use "variables" as *;
 
 .video-course-panel {
@@ -16,7 +17,8 @@
   }
 }
 
-.video-course-panel__thumbnail {
+// A course thumbnail with the badge in its corner.
+.video-course-thumbnail {
   position: relative;
   display: block;
 
@@ -74,4 +76,106 @@
 .video-course-panel__button {
   width: 100%;
   justify-content: center;
+}
+
+// Compact hover cards, all the same size.
+.video-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--space-block-gap);
+  margin: var(--space-block-gap) 0;
+}
+
+.video-course-hover-card {
+  position: relative;
+  display: flex;
+}
+
+.video-course-hover-card__link {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  text-decoration: none;
+
+  &:link,
+  &:visited {
+    color: inherit;
+  }
+}
+
+.video-course-hover-card__title {
+  margin: 0;
+  padding: var(--space-panel-padding-compact);
+  font-size: 0.95rem;
+}
+
+// The details open below the card, in a solid layer above the page, so nothing moves.
+.video-course-hover-card__details {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 260px;
+  padding: var(--space-panel-padding-compact);
+  background: var(--color-surface-solid);
+  box-shadow: var(--shadow-floating);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  // Hides only after the fade-out.
+  transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+
+  // Bridges the gap to the card, so the pointer can move into the details.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+.video-course-hover-card:hover .video-course-hover-card__details,
+.video-course-hover-card:focus-within .video-course-hover-card__details {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  // Shows at once, so Tab can move straight into the details.
+  transition-delay: 0s;
+}
+
+// Without hover, or on a narrow screen, the details sit below each card.
+@media (hover: none), (max-width: $on-medium) {
+  // A wider gap between courses than between a card and its details keeps each pair together.
+  .video-course-grid {
+    grid-auto-rows: auto;
+    gap: calc(2 * var(--space-block-gap));
+  }
+
+  .video-course-hover-card {
+    flex-direction: column;
+  }
+
+  .video-course-hover-card__details {
+    position: static;
+    min-width: 0;
+    margin-top: 8px;
+    background: var(--color-surface);
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+
+    &::before {
+      content: none;
+    }
+  }
 }
