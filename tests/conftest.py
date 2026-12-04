@@ -12,6 +12,8 @@ from approvaltests.reporters import PythonNativeReporter
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
+from built_site import SITE
+
 
 @pytest.fixture(scope="session", autouse=True)
 def configure_approvaltests_reporter():
@@ -20,23 +22,26 @@ def configure_approvaltests_reporter():
         set_default_reporter(PythonNativeReporter())
 
 
-def wait_for_server(url, max_attempts=5, base_delay=1):
+def wait_for_server(url, timeout=120, interval=0.5):
     """
-    Wait for a server to be ready with exponential backoff.
-    
+    Wait for a server to be ready, polling at a short fixed interval.
+
     Args:
         url (str): The URL to check
-        max_attempts (int): Maximum number of connection attempts
-        base_delay (float): Initial delay between attempts in seconds
-        
+        timeout (float): Seconds to keep trying before giving up
+        interval (float): Seconds between attempts
+
     Returns:
         bool: True if server is up, False otherwise
     """
     print(f"\n=== Waiting for server at {url} ===")
     print(f"Time: {time.strftime('%Y-%m-%d %H:%M:%S')}")
-    for attempt in range(max_attempts):
+    deadline = time.monotonic() + timeout
+    attempt = 0
+    while True:
+        attempt += 1
         try:
-            print(f"Attempt {attempt + 1}/{max_attempts}: Trying to connect...")
+            print(f"Attempt {attempt}: Trying to connect...")
             response = requests.get(url, timeout=5)
             if response.status_code < 500:  # Accept any non-5xx status code
                 print(f"SUCCESS: Server responded with status code: {response.status_code}")
@@ -55,12 +60,11 @@ def wait_for_server(url, max_attempts=5, base_delay=1):
         except requests.exceptions.RequestException as e:
             print(f"INFO: Request failed: {str(e)[:100]}")  # Truncate long errors
         
-        if attempt < max_attempts - 1:  # Don't sleep on the last attempt
-            wait_time = base_delay * (2 ** attempt)
-            print(f"Waiting {wait_time} seconds before next attempt...\n")
-            time.sleep(wait_time)
-    
-    print("\nERROR: Server failed to start after all attempts")
+        if time.monotonic() >= deadline:
+            break
+        time.sleep(interval)
+
+    print(f"\nERROR: Server failed to start within {timeout} seconds")
     print(f"Time: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     return False
 
@@ -74,14 +78,15 @@ def selenium_driver():
     
     print(f"Starting Jekyll server on dynamically allocated port: {port}")
     server_process = subprocess.Popen(
-        ["bundle", "exec", "jekyll", "serve", "--port", str(port)],
+        # Serve the site build_and_test just built instead of building it again
+        ["bundle", "exec", "jekyll", "serve", "--port", str(port), "--destination", str(SITE), "--no-watch", "--skip-initial-build"],
         shell=platform.system() == "Windows",
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,  # Also suppress stderr to avoid conflicts
     )
     server_url = f'http://localhost:{port}'
-    if not wait_for_server(server_url, max_attempts=10, base_delay=2):
-        raise Exception(f"Server did not start after multiple attempts on port {port}")
+    if not wait_for_server(server_url):
+        raise Exception(f"Server did not start on port {port}")
 
     chrome_options = Options()
     chrome_options.add_argument('--headless')  # Run headless for CI

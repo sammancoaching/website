@@ -3,6 +3,7 @@
 
 # Site Creation
 _site
+_site_test
 .sass-cache
 .jekyll-metadata
 .jekyll-cache
