@@ -183,6 +183,6 @@ Decision:
 * [ ] Let Gregor Riegler and Samuel Ytterbrink know their Law of Demeter learning hours will link to the course
 * [ ] Training site: fix the "waht" typo on the OOD page
 * [ ] Training site: unpublish or hide the two test courses
-* [ ] Build the data file, include and styles
-* [ ] Add the cards to the six learning hours, one at a time
-* [ ] Update the other pages listed under [Decisions made](#decisions-made)
+* [x] Build the data file, include and styles (steps 1–4 on `video-course-links`, 2026-12-04)
+* [x] Add the cards to the six learning hours, one at a time
+* [ ] Update the other pages listed under [Decisions made](#decisions-made) (step 5: mock them up first)
