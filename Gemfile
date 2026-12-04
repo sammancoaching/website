@@ -11,6 +11,9 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.4.0"
 gem "webrick"
 
+# Dart Sass: the stylesheets use @use modules, which libsass (converter 2.x) cannot compile
+gem "jekyll-sass-converter", "~> 3.0"
+
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 #gem "just-the-docs", "~> 0.2.7"
 
