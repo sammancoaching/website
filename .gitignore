@@ -28,3 +28,6 @@ credentials.txt
 # Agent tooling
 .claude-channel/
 .windsurf/
+
+# Files for Ivett to open
+scratches/
