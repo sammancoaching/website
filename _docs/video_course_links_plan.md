@@ -70,11 +70,26 @@ Decided by Emily on 2026-12-04.
   * Kata descriptions [leap_years.md](../_kata_descriptions/leap_years.md) and [tennis.md](../_kata_descriptions/tennis.md): link to the course that demonstrates the kata. (Cash Machine, used in the Law of Demeter course, has no kata description on this site.)
 * **Tracking:** all links to training.sammancoaching.org from this site carry `?utm_source=sammancoaching.org`.
 
+### Decided in the ensemble session, 2026-12-04
+
+Emily and Ivett, working from new clickable mockups built on the site's design system (tokens, panel and button styles from `_sass/`, light and dark).
+
+* **Learning hour pages get a side panel.** A narrow panel floats to the right of the intro and Learning Goals on wide screens, so the plan doesn't move down; on phones it goes full width. Our pages are all horizontal pieces, and the panel breaks that up. The panel shows the course thumbnail, the course title, three short lines (*Exercises to try yourself* · *About an hour of self-study* · *Free video course*) and a "Start the course" button. The compact card with thumbnail also worked; the one-line "quiet note" was dropped.
+* **No heading line above the course title** ("Take this learning hour as a free video course", "Related free video course"). The badge on the thumbnail and the bullets already say what it is. This replaces the draft headings in decision 4.
+* **The thumbnail carries a small corner badge, *▶ Video course · ~1 h*, not a play button.** A play button in the middle of the image looks like an embedded player, and clicking it only goes to the course page. The badge says "video" without words elsewhere on the card. Clicking the thumbnail goes to the same course page as the button.
+* **Details line:** *Free · exercises to try yourself · about an hour of self-study*. Drop the video count and minutes; people want to know there are exercises, how long it takes, and that it's free.
+* **Other pages must be visual,** not text links with small "video course" tags.
+* **Video series page ([learning_hours_with_video.md](../learning_hours/series/learning_hours_with_video.md)):** compact cards, all the same size, showing the thumbnail (with the badge) and the course title. Hovering (or tabbing to) a card opens the details *below* the card, in a solid layer above the page, so nothing moves: the summary, the details line, a link to the learning hour and a "Start the course" button. The title isn't repeated there. A grid of full cards was too busy, and won't scale; with about 20 courses we'd need sorting and filtering, which we don't need yet. These compact hover cards are the pattern for any other page that lists individual courses.
+* **The side panel sits beside the intro,** not at the end.
+* **Learning hour theme pages (e.g. [Small Steps](../learning_hours/small_steps.md)) link to the matching topic page on the training site, not to individual courses.** No course cards or markers in the list. Above the list, a box: "Learning on your own?", a sentence saying there are self-paced video courses on the topic (short videos and exercises you do yourself, about an hour each), and a link to browse that topic's courses. Don't promise "free" here: later courses may not be. The box's thumbnail is plain (no "Video course" badge). Each theme can have its own thumbnail, e.g. one with a big "TDD"; until it has one, use the first course's image. No "training.sammancoaching.org · …" line above the heading.
+* **Themes and topic pages:** Small Steps and Test Design → [TDD](https://training.sammancoaching.org/p/tdd); Legacy Code and Refactoring → [Legacy Code](https://training.sammancoaching.org/p/legacy-code); Testable Design → [Object-Oriented Design](https://training.sammancoaching.org/p/ood). Other themes get no box for now.
+* **Still open:** the training index, learning hours index, Guided Learning Hours page, home page News line and kata pages haven't been mocked up yet; top navigation; theme thumbnails for the training site (Emily).
+
 ## Open decisions
 
 For the group. Record the decision, who was there, and the date under each one.
 
-There's a set of interactive mockups of the four designs below, with each course and thumbnails on or off, on a page Emily can share: https://claude.ai/artifact/9xrPAnEKW84T1tN755J1qx (private until shared).
+There's a set of interactive mockups of the four designs below, with each course and thumbnails on or off, on a page Emily can share: https://claude.ai/artifact/9xrPAnEKW84T1tN755J1qx (private until shared). These were replaced in the 2026-12-04 session by [video_course_links_mockups.html](video_course_links_mockups.html), built on the site's design system; open it in a browser. It is the reference for the build. Its switches still show the options we rejected; the decisions above say which ones to build.
 
 ### 1. Card design
 
@@ -147,7 +162,15 @@ Decision:
 
 * `_data/video_courses.yml`: one entry per course (title, URL including the `utm_source` tag, image URL, summary, details line).
 * A front matter line on each learning hour with a course, e.g. `video_course: what-is-tdd`. The listings (by theme, kata, author) and the video series page can read the same field for their markers and links.
-* `_includes/video_course_card.html`: draws the card in the chosen design. Pages include it where the card should go, so a later design change only touches one file.
+* `_includes/video_course_card.html`: draws the side panel (see the decisions from the 2026-12-04 session). Pages include it where the card should go, so a later design change only touches one file.
+* A second include for the compact hover card (video series page), and one for the "Learning on your own?" topic box on theme pages. `_data/themes.yml` (or a new data file) maps each theme to its training site topic page and an optional theme thumbnail.
+* Use [video_course_links_mockups.html](video_course_links_mockups.html) for the look, wording and CSS: tabs *Learning hour page* (design 3, corner badge, top line hidden), *Other pages* (variant C), *Theme page* (no course cards, box above the list).
+* Course images (full size, 1280×720) on the training site's CDN:
+  * what-is-tdd: https://cdn.medialit.cloud/medialit-service/p/Utw7uH7bsVgMvhshbGOjKTEtNOMyAonY5-icwFBg/main.png
+  * three-parts-of-a-test: https://cdn.medialit.cloud/medialit-service/p/xutyFHnLfz0QwHNncAvng206OmTxfP6vYlRL5jvm/main.png
+  * refactoring-basics: https://cdn.medialit.cloud/medialit-service/p/LELDw1Cdcue1da5_VILLOtWIP15Uk_ccobir3Tbz/main.png
+  * law-of-demeter: https://cdn.medialit.cloud/medialit-service/p/ny14crd3d0_DM61F6J7Hd0Hd4xjMOGi66zVnnMxS/main.webp
+* Build order, one reviewable step at a time: (1) data file + side panel include on `small_steps/demo_tdd_intro.md` only; (2) the other five learning hours; (3) the video series page; (4) the theme page box on Small Steps, then the other mapped themes; (5) the remaining pages under *Decisions made*.
 * A small stylesheet in `_sass/` built on the existing panel, button and token styles, so dark mode works.
 * Images: linked from the training site's CDN once the thumbnails there are fixed. Fall back to local copies in `assets/images/training/` only if that doesn't work out.
 * Edits to existing learning hours are reviewed one page at a time, with the before-and-after text shown.
