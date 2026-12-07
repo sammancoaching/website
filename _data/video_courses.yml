@@ -1,0 +1,31 @@
+# Free self-paced video courses on training.sammancoaching.org.
+# A learning hour links to one with a front matter line, e.g. `video_course: what-is-tdd`.
+# See _docs/video_course_links_plan.md.
+
+what-is-tdd:
+  title: "TDD: What it is & Why you Should Care"
+  url: https://training.sammancoaching.org/p/what-is-tdd?utm_source=sammancoaching.org
+  image: https://cdn.medialit.cloud/medialit-service/p/Utw7uH7bsVgMvhshbGOjKTEtNOMyAonY5-icwFBg/main.png
+  summary: See what test-driven development really is, why the best developers use it, and try it yourself on a small coding kata.
+  details: Free · exercises to try yourself · about an hour of self-study
+
+three-parts-of-a-test:
+  title: Three Parts of a Test
+  url: https://training.sammancoaching.org/p/three-parts-of-a-test?utm_source=sammancoaching.org
+  image: https://cdn.medialit.cloud/medialit-service/p/xutyFHnLfz0QwHNncAvng206OmTxfP6vYlRL5jvm/main.png
+  summary: Learn the Arrange-Act-Assert pattern and use it to make your unit tests easier to read, and quicker to fix when they fail.
+  details: Free · exercises to try yourself · about an hour of self-study
+
+refactoring-basics:
+  title: "Refactoring: What You Need To Know"
+  url: https://training.sammancoaching.org/p/refactoring-basics?utm_source=sammancoaching.org
+  image: https://cdn.medialit.cloud/medialit-service/p/LELDw1Cdcue1da5_VILLOtWIP15Uk_ccobir3Tbz/main.png
+  summary: Learn what refactoring is, find the names your tools use for it, and practise improving the names in real code in small, safe steps.
+  details: Free · exercises to try yourself · about an hour of self-study
+
+law-of-demeter:
+  title: Law of Demeter
+  url: https://training.sammancoaching.org/p/law-of-demeter?utm_source=sammancoaching.org
+  image: https://cdn.medialit.cloud/medialit-service/p/ny14crd3d0_DM61F6J7Hd0Hd4xjMOGi66zVnnMxS/main.webp
+  summary: Learn to spot train wrecks in your code, and fix them in small, safe steps with your IDE's refactoring tools.
+  details: Free · exercises to try yourself · about an hour of self-study

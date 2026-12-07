@@ -5,9 +5,12 @@ kata: leap_years
 difficulty: 1
 author: emilybache
 tags:  small_steps bdd
+video_course: what-is-tdd
 ---
 
 # Using TDD to write a Leap Years function
+
+{% include video_course_card.html %}
 
 This is often the first exercise I do with new teams. You have to TDD a function that takes an integer argument and returns a boolean. It ends up being a rather small piece of code, just enough to show a few TDD cycles.
 

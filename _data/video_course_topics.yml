@@ -1,0 +1,22 @@
+# Topic pages on training.sammancoaching.org, each listing its self-paced video courses.
+# A theme in _data/themes.yml links to one with `video_course_topic`, e.g. `video_course_topic: tdd`.
+# `thumbnail` is optional; without it, the topic box shows the image of `first_course` from _data/video_courses.yml.
+# See _docs/video_course_links_plan.md.
+
+tdd:
+  title: Test-Driven Development
+  short_title: TDD
+  url: https://training.sammancoaching.org/p/tdd?utm_source=sammancoaching.org
+  first_course: what-is-tdd
+
+legacy-code:
+  title: Legacy Code
+  short_title: legacy code
+  url: https://training.sammancoaching.org/p/legacy-code?utm_source=sammancoaching.org
+  first_course: refactoring-basics
+
+ood:
+  title: Object-Oriented Design
+  short_title: object-oriented design
+  url: https://training.sammancoaching.org/p/ood?utm_source=sammancoaching.org
+  first_course: law-of-demeter
