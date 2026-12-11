@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Course Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-coral:rgb(240,130,113);--brand-dark-blue:rgb(23,64,100);--brand-off-white:rgb(243,238,230);
+  --brand-light-blue:rgb(162,195,221);--brand-navy-900:rgb(15,37,55);--brand-navy-800:rgb(22,51,77);--brand-navy-950:rgb(10,27,42);
+  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --font-heading:'Outfit','Neulis Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --text-sm:.85em;--text-xs:.75em;--leading-tight:1.2;
+  --space-text-gap:.25rem;--space-heading-gap:.5rem;--space-icon-gap:.5rem;--space-paragraph-gap:.75rem;
+  --space-control-y:.5rem;--space-control-x:1rem;--space-inline-gap:.75rem;--space-panel-padding:1rem;
+  --space-panel-padding-compact:.75rem;--space-block-gap:1rem;--space-section-gap:2rem;
+  --radius-control:6px;--radius-content:6px;--radius-container:10px;--radius-bar:6px;--border-width:2px;
+  --transition-fast:.2s ease;--transition-base:.3s ease;
+  color-scheme:light;
+  --color-page:var(--brand-off-white);--color-surface:rgba(255,255,255,.45);--color-surface-solid:#fff;
+  --color-text:var(--brand-dark-blue);--color-text-muted:rgba(23,64,100,.75);--color-border:#e8e8e8;
+  --color-rule:rgba(23,64,100,.35);--color-border-strong:var(--brand-dark-blue);--shadow-raised:0 4px 12px rgba(23,64,100,.15);
+  --color-link:var(--brand-dark-blue);--color-link-hover:var(--brand-coral);
+  --color-brand:var(--brand-coral);--color-on-brand:var(--brand-off-white);
+  --color-highlight:var(--brand-light-blue);--color-on-highlight:var(--brand-dark-blue);
+  --color-highlight-subtle:var(--brand-light-blue);--color-on-highlight-subtle:var(--brand-dark-blue);
+  --color-action-bg:#fff;--color-action-text:var(--brand-dark-blue);--color-action-border:var(--brand-light-blue);
+  --color-quote-border:var(--brand-light-blue);--color-code-bg:#f6f8fa;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --color-page:var(--brand-navy-900);--color-surface:var(--brand-navy-800);--color-surface-solid:var(--brand-navy-800);
+  --color-text:var(--brand-off-white);--color-text-muted:rgba(243,238,230,.72);--color-border:rgba(162,195,221,.2);
+  --color-rule:rgba(162,195,221,.35);--color-border-strong:var(--brand-light-blue);--shadow-raised:0 4px 12px rgba(0,0,0,.4);
+  --color-link:var(--brand-light-blue);--color-link-hover:var(--brand-coral);
+  --color-highlight-subtle:rgba(162,195,221,.16);--color-on-highlight-subtle:var(--brand-light-blue);
+  --color-action-bg:transparent;--color-action-text:var(--brand-light-blue);--color-action-border:var(--brand-light-blue);
+  --color-code-bg:var(--brand-navy-950);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--color-page)}
+body{font-family:var(--font-body);font-size:16px;line-height:1.45;color:var(--color-text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;line-height:var(--leading-tight)}
+a:link,a:visited{color:var(--color-link)}a:hover{color:var(--color-link-hover)}
+img{max-width:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 40px}
+
+/* Mockup chrome */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab,.seg button{font:inherit;cursor:pointer;border:var(--border-width) solid var(--color-action-border);background:var(--color-action-bg);color:var(--color-action-text);border-radius:var(--radius-control);padding:.45rem .9rem;font-weight:500}
+.tab[aria-selected=true],.seg button[aria-pressed=true]{background:var(--color-highlight);color:var(--color-on-highlight);border-color:var(--color-highlight)}
+.controls{display:grid;gap:10px;padding:var(--space-panel-padding-compact);border:1px dashed var(--color-rule);border-radius:var(--radius-container);margin-bottom:14px;font-size:.9rem}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl>span{min-width:76px;font-weight:600;color:var(--color-text-muted)}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{padding:.3rem .65rem;font-size:.85rem}
+.note{font-size:.8rem;color:var(--color-text-muted);margin:.4rem 0 0}
+.vdesc{font-size:.85rem;color:var(--color-text-muted);margin:0 0 10px;font-style:italic}
+
+/* Site frame */
+.site{border:1px solid var(--color-border);border-radius:var(--radius-container);padding:12px;background:var(--color-page)}
+.sitebar{background:var(--color-brand);color:var(--color-on-brand);border-radius:var(--radius-bar);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sitebar b{font-family:var(--font-heading);font-size:1.15rem;letter-spacing:.01em}
+.sitebar nav{display:flex;gap:12px;font-size:.85rem;flex-wrap:wrap}
+.content{max-width:750px;margin:0 auto;padding:4px 4px 0}
+.content h1{font-size:1.9rem;margin:1.2rem 0 .8rem}
+.content h2{font-size:1.35rem;margin:1.6rem 0 .6rem}
+.content h3{font-size:1.1rem;margin:1.2rem 0 .4rem}
+.content li{padding:0 12px}
+.stub{color:var(--color-text-muted);font-size:.9rem}
+.meta{font-size:var(--text-sm);color:var(--color-text-muted)}
+
+/* Design system pieces */
+.panel{padding:var(--space-panel-padding);background:var(--color-surface);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-container);transition:border-color var(--transition-base),box-shadow var(--transition-base)}
+.panel--interactive:hover{border-color:var(--color-border-strong);box-shadow:var(--shadow-raised)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-icon-gap);padding:var(--space-control-y) var(--space-control-x);font-weight:500;line-height:var(--leading-tight);text-decoration:none;color:var(--color-action-text)!important;background:var(--color-action-bg);border:var(--border-width) solid var(--color-action-border);border-radius:var(--radius-control);transition:background-color var(--transition-fast)}
+.btn:hover{background:var(--color-highlight);color:var(--color-on-highlight)!important}
+.btn--sm{padding:.4rem .85rem;font-size:.9rem}
+.eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--color-text-muted);margin:0 0 var(--space-text-gap)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--color-highlight-subtle);color:var(--color-on-highlight-subtle);text-decoration:none;vertical-align:2px;white-space:nowrap}
+.ico{width:1em;height:1em;flex:none}
+.yt{font-size:var(--text-sm);color:var(--color-text-muted);margin:.5rem 0 0}
+
+/* V1: quiet note */
+.v1{display:flex;gap:12px;align-items:flex-start;padding:var(--space-panel-padding-compact) var(--space-panel-padding);border-left:4px solid var(--color-quote-border);background:var(--color-surface);border-radius:0 var(--radius-content) var(--radius-content) 0;margin:1rem 0}
+.v1 .play{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--color-highlight-subtle);color:var(--color-on-highlight-subtle)}
+.v1 p{margin:0}.v1 .t{font-weight:600}.v1 .d{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-text-gap)}
+
+/* V2: compact card with thumbnail */
+.v2{display:grid;grid-template-columns:200px 1fr;gap:var(--space-block-gap);align-items:center;margin:1rem 0}
+.v2 .thumb{border-radius:var(--radius-content);overflow:hidden;aspect-ratio:16/9;display:block}
+.v2 .thumb img{width:100%;height:100%;object-fit:cover}
+.v2 h3{margin:0 0 var(--space-heading-gap);font-size:1.1rem}
+.v2 p{margin:0 0 var(--space-paragraph-gap-compact,.5rem)}
+.v2 .d{font-size:var(--text-sm);color:var(--color-text-muted)}
+@media(max-width:600px){.v2{grid-template-columns:1fr}}
+
+/* V3: side aside (floats beside the text on wide screens) */
+.v3{float:right;width:250px;margin:.2rem 0 1rem 1.25rem;padding:0;overflow:hidden}
+.v3 img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.v3 .body{padding:var(--space-panel-padding-compact)}
+.v3 h3{font-size:1rem;margin:0 0 .4rem}
+.v3 ul{list-style:none;padding:0;margin:.5rem 0 .75rem;font-size:var(--text-sm);color:var(--color-text-muted);display:grid;gap:4px}
+.v3 li{padding:0;display:flex;gap:6px;align-items:center}
+.v3 .btn{width:100%;justify-content:center}
+.v3-end{float:none;width:auto;display:grid;grid-template-columns:250px 1fr;margin:1rem 0}
+.clear{clear:both}
+@media(max-width:600px){.v3,.v3-end{float:none;width:auto;margin:1rem 0;display:block}}
+
+/* Other pages */
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-block-gap)}
+.fcard{padding:0;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit!important}
+.fcard img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.fcard .body{padding:var(--space-panel-padding-compact);display:grid;gap:6px}
+.fcard h3{margin:0;font-size:1rem}.fcard p{margin:0;font-size:.9rem}
+.serieslist li{margin-bottom:.8rem}
+.serieslist .c{display:block;font-size:var(--text-sm);color:var(--color-text-muted);margin-top:2px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:.75rem 0}
+.topic{text-decoration:none;display:block}
+.topic b{display:block;font-family:var(--font-heading);font-size:1.05rem;margin-bottom:4px}
+.topic span{font-size:var(--text-sm);color:var(--color-text-muted)}
+.mini{margin-bottom:var(--space-section-gap)}
+.mini>h2{font-size:1.15rem;margin:0 0 4px}
+.caption{font-size:.75rem;color:var(--color-text-muted);margin-top:18px}
+[hidden]{display:none!important}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--space-block-gap);align-items:stretch}
+.hcard{position:relative;display:flex}.hcard>.fcard{flex:1;height:100%}
+.hcard .fcard h3{font-size:.95rem}
+.hcard .pop{position:absolute;z-index:20;background:var(--color-surface-solid);left:0;right:0;top:calc(100% + 8px);min-width:260px;padding:var(--space-panel-padding-compact);box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);transition:opacity .15s,transform .15s,visibility .15s}
+.hcard .pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}.hcard .pop p{margin:0 0 .5rem;font-size:.9rem}
+.hcard:hover .pop,.hcard:focus-within .pop{opacity:1;visibility:visible;transform:none}
+@media(hover:none){.hcard .pop{display:none}}
+.vt{position:relative;display:block}.vt img{display:block}
+.vbadge{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(15,37,55,.85);color:#fff;font-size:12px;font-weight:600;line-height:1.4}.vbadge .ico{width:11px;height:11px}
+.vt.on::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M6 4v8l6-4z%27 fill=%27white%27/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+/* Theme page tab */
+.tlist{padding-left:1.25rem}.tlist li{padding:1px 8px}
+.tlist li.hl{list-style:none;margin:.5rem 0 .5rem -1.25rem;padding:0}
+.hrow{display:inline-flex;max-width:100%}
+.hrow>.fcard{flex-direction:row;align-items:center;gap:12px;padding:6px 14px 6px 6px;border-color:var(--color-highlight)}
+.hrow .vt{width:150px;flex:none;border-radius:var(--radius-content);overflow:hidden}
+.hrow .vt img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.hrow .vbadge{font-size:10px;padding:2px 6px;left:4px;bottom:4px}
+.hrow h3{margin:0;font-size:.98rem}
+.strip{margin:1rem 0 1.25rem}.strip>h3{margin:0 0 .5rem;font-size:1.05rem}
+.tdtile{text-decoration:none;color:inherit!important;margin:1.75rem 0 1rem}
+.tdtile .vt{border-radius:var(--radius-content);overflow:hidden}.tdtile .vt img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.tdtile h3{margin:0 0 .4rem;font-size:1.15rem}.tdtile p{margin:0 0 .6rem}
+@media(max-width:600px){.hrow .vt{width:110px}.hrow .vbadge{display:none}.hcard .pop{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="lh">Learning hour page</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="other">Other pages</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="theme">Theme page</button>
+    <div class="seg" id="segTheme" style="margin-left:auto;align-self:center"><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+  </div>
+<script>
+(function(){const r=document.documentElement,g=document.getElementById("segTheme");
+function mark(){g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===(r.dataset.theme||"light"))))}
+g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;r.dataset.theme=b.dataset.t;mark()});
+new MutationObserver(mark).observe(r,{attributes:true,attributeFilter:["data-theme"]});mark()})();
+</script>
+
+  <section id="tab-lh">
+    <div class="controls">
+      <div class="ctl"><span>Design</span><div class="seg" id="segV">
+        <button data-v="1" aria-pressed="true">1 · Quiet note</button>
+        <button data-v="2" aria-pressed="false">2 · Card + thumbnail</button>
+        <button data-v="3" aria-pressed="false">3 · Side panel</button></div></div>
+      <div class="ctl"><span>Page</span><div class="seg" id="segL"></div></div>
+      <div class="ctl"><span>Placement</span><div class="seg" id="segP">
+        <button data-p="intro" aria-pressed="true">After the intro</button>
+        <button data-p="end" aria-pressed="false">At the end</button></div></div>
+      <div class="ctl"><span>Thumbnail</span><div class="seg" id="segY">
+        <button data-y="b" aria-pressed="true">Corner badge</button>
+        <button data-y="1" aria-pressed="false">Play button</button>
+        <button data-y="0" aria-pressed="false">Plain</button></div></div>
+      <div class="ctl"><span>Top line</span><div class="seg" id="segE">
+        <button data-e="0" aria-pressed="true">Hide</button>
+        <button data-e="1" aria-pressed="false">Show</button></div></div>
+      <p class="vdesc" id="vdesc"></p>
+    </div>
+    <div class="site">
+      <div class="sitebar"><b>Samman Technical Coaching</b><nav><span>Learning Hours</span><span>Kata</span><span>Training</span><span>About</span></nav></div>
+      <article class="content" id="page"></article>
+    </div>
+  </section>
+
+  <section id="tab-other" hidden>
+    <div class="controls">
+      <div class="ctl"><span>Variant</span><div class="seg" id="segO">
+        <button data-o="a" aria-pressed="true">A · Text first</button>
+        <button data-o="b" aria-pressed="false">B · Visual</button>
+        <button data-o="c" aria-pressed="false">C · Compact, details on hover</button></div></div>
+      <p class="vdesc" id="odesc"></p>
+    </div>
+    <div class="site"><div class="sitebar"><b>Samman Technical Coaching</b><nav><span>Learning Hours</span><span>Training</span></nav></div>
+      <div class="content" id="other"></div></div>
+  </section>
+  <section id="tab-theme" hidden>
+    <div class="controls">
+      <div class="ctl"><span>Course</span><div class="seg" id="segM">
+        <button data-m="none" aria-pressed="true">No course cards (Emily)</button>
+        <button data-m="above" aria-pressed="false">Strip above list</button>
+        <button data-m="below" aria-pressed="false">Strip below list</button>
+        <button data-m="inline" aria-pressed="false">Inline in list</button></div></div>
+      <div class="ctl"><span>"Learning on your own?"</span><div class="seg" id="segQ">
+        <button data-q="above" aria-pressed="true">Above the list</button>
+        <button data-q="end" aria-pressed="false">At the end</button></div></div>
+      <div class="ctl"><span>Thumbnail</span><div class="seg" id="segY2">
+        <button data-y="b" aria-pressed="true">Corner badge</button>
+        <button data-y="1" aria-pressed="false">Play button</button>
+        <button data-y="0" aria-pressed="false">Plain</button></div></div>
+      <p class="vdesc" id="tdesc"></p>
+    </div>
+    <div class="site"><div class="sitebar"><b>Samman Technical Coaching</b><nav><span>Learning Hours</span><span>Kata</span><span>Training</span><span>About</span></nav></div>
+      <article class="content" id="theme"></article></div>
+  </section>
+  <p class="caption">Mockup only. Headings use Outfit as a stand-in for the site's self-hosted Neulis Sans; colours, radii, spacing, panel and button styles come from _sass/_tokens.scss. All links open in a new tab.</p>
+</div>
+
+<script>
+const U='?utm_source=sammancoaching.org',T='https://training.sammancoaching.org',CDN='https://cdn.medialit.cloud/medialit-service/p/';
+const C={
+ tdd:{title:'TDD: What it is & Why you Should Care',url:T+'/p/what-is-tdd'+U,img:CDN+'Utw7uH7bsVgMvhshbGOjKTEtNOMyAonY5-icwFBg/main.png',sum:'See what test-driven development really is, why the best developers use it, and try it yourself on a small coding kata.',det:'Free · exercises to try yourself · about an hour of self-study',vid:'10 short videos, about 18 min'},
+ aaa:{title:'Three Parts of a Test',url:T+'/p/three-parts-of-a-test'+U,img:CDN+'xutyFHnLfz0QwHNncAvng206OmTxfP6vYlRL5jvm/main.png',sum:'Learn the Arrange-Act-Assert pattern and use it to make your unit tests easier to read, and quicker to fix when they fail.',det:'Free · exercises to try yourself · about an hour of self-study',vid:'9 short videos, 17 min'},
+ ref:{title:'Refactoring: What You Need To Know',url:T+'/p/refactoring-basics'+U,img:CDN+'LELDw1Cdcue1da5_VILLOtWIP15Uk_ccobir3Tbz/main.png',sum:'Learn what refactoring is, find the names your tools use for it, and practise improving the names in real code in small, safe steps.',det:'Free · exercises to try yourself · about an hour of self-study',vid:'9 short videos, about 15 min'},
+ lod:{title:'Law of Demeter',url:T+'/p/law-of-demeter'+U,img:CDN+'ny14crd3d0_DM61F6J7Hd0Hd4xjMOGi66zVnnMxS/main.webp',sum:"Learn to spot train wrecks in your code, and fix them in small, safe steps with your IDE's refactoring tools.",det:'Free · exercises to try yourself · about an hour of self-study',vid:'10 short videos, 15 min'}
+};
+const L=[
+ {k:'demo',label:'Leap Years (TDD)',c:'tdd',same:1,title:'Using TDD to write a Leap Years function',by:'Emily Bache',
+  intro:['This is often the first exercise I do with new teams. You have to TDD a function that takes an integer argument and returns a boolean. It ends up being a rather small piece of code, just enough to show a few TDD cycles.'],
+  video:'There is a video on Emily Bache\'s YouTube channel for this learning hour - <a target="_blank" href="https://youtu.be/OhT0_Xg-vZU">"TDD - What it is and why you should care"</a>',yt:'https://youtu.be/OhT0_Xg-vZU',
+  goals:['Describe the Red-Green-Refactor cycle','Design a pure function that takes an integer and returns a boolean, using TDD']},
+ {k:'aaa',label:'Benefits of AAA',c:'aaa',same:1,title:'Benefits of Arrange - Act - Assert',by:'Emily Bache',
+  intro:['This session is an intro to the topic for people who havn\'t written many test cases before and where the other Arrange Act Assert learning hour is too big of a step from where they are.'],
+  video:'There is a video on Emily Bache\'s YouTube channel which shows a version of this learning hour - <a target="_blank" href="https://youtu.be/8KB5aF6QXe8">"3 parts of a test"</a>',yt:'https://youtu.be/8KB5aF6QXe8',
+  goals:['Recognize a test written with the Arrange - Act - Assert pattern','Explain why the AAA pattern improves test maintainability']},
+ {k:'ext',label:'Vocabulary for Refactoring',c:'ref',same:0,title:'Vocabulary for Refactoring',by:'Emily Bache',
+  intro:['It\'s useful to have a vocabulary for talking about refactoring. It will help you to communicate when doing strong-style pairing or mob programming. In this learning hour we\'ll learn what refactorings are and the names of some of them.'],
+  video:'There is a video and other materials available for this learning hour as part of a <a target="_blank" href="https://sammancoaching.org/training/full_package.html">Technical Coaching Programme</a>',yt:null,
+  goals:['Remember the name of the refactoring "Extract Function" aka "Extract Method"','Identify a situation when you can successfully apply "Extract Function"','Perform "Extract Function" on a straightforward code paragraph, using a tool.']},
+ {k:'mis',label:'Misconceptions about Refactoring',c:'ref',same:1,title:'Misconceptions about Refactoring',by:'Emily Bache',
+  intro:['In this session we talk about what refactoring is and why we do it. We work on improving some names to improve readability.'],
+  video:'There is a video on Emily Bache\'s YouTube channel which shows a variant on this learning hour: <a target="_blank" href="https://youtu.be/K7xSsNpeM8I">"Refactoring, what you need to know"</a>',yt:'https://youtu.be/K7xSsNpeM8I',
+  goals:['Explain that poor names and difficult to read code are reasons to refactor','Use the \'rename\' refactoring to improve some code with poor names']},
+ {k:'lod1',label:'LoD (Gregor)',c:'lod',same:0,title:'Identify and Resolve Law of Demeter Violations',by:'Gregor Riegler',
+  intro:['The "Principle of Least Knowledge" is not a law, but rather a principle closely related to "Tell, Don\'t Ask". It advises against unnecessary communication with unfamiliar entities to avoid excessive coupling.'],
+  video:null,yt:null,goals:['Understand the Law of Demeter','Be able to recognize a violation of the LoD','Apply refactorings to fix a violation of the LoD']},
+ {k:'lod2',label:'LoD (Samuel)',c:'lod',same:1,title:'Mending Law of Demeter Issues with Refactoring Tools',by:'Samuel Ytterbrink',
+  intro:['This learning hour introduces the Law of Demeter and some concrete techniques for tackling code that breaks it.'],
+  video:'There is a video on Emily Bache\'s YouTube channel on this topic but using a different exercise <a target="_blank" href="https://youtu.be/Wa49D-akQb8">"Law of Demeter"</a>',yt:'https://youtu.be/Wa49D-akQb8',
+  goals:['Describe how to spot Law of Demeter problems.','Use automated refactoring tools to solve \'train wreck\' code by creating methods and moving them to appropriate classes.']}
+];
+const VD={1:'A quiet note in the site\'s quote style: no image, one link. Reads like part of the facilitator\'s guide.',
+ 2:'A panel with the course thumbnail, summary, details line and a "Start the course" button. Clearly a course, about 150px tall.',
+ 3:'A narrow panel floated beside the intro and goals on wide screens, so the plan does not move down. Stacks full width on phones; at the end it lies flat.'};
+const OD={a:'Text first: course links as quiet lines and badges; no images on list pages.',b:'Visual: thumbnails on the series page and topic tiles on the training index.'};
+const ext='<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h4v4M13 3 7 9M11 9v4H3V5h4"/></svg>';
+const play='<svg class="ico" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5v9l7.5-4.5z"/></svg>';
+const st={v:'1',l:'demo',p:'intro',o:'a',y:'b',e:'0',m:'none',q:'above'};
+const vt=img=>`<span class="vt${st.y==='1'?' on':''}">${img}${st.y==='b'?'<span class="vbadge">'+play+' Video course · ~1 h</span>':''}</span>`;
+const a=(h,t,cls='')=>`<a target="_blank" rel="noopener" href="${h}"${cls?` class="${cls}"`:''}>${t}</a>`;
+const head=lh=>lh.same?'Take this learning hour as a free video course':'Related free video course';
+
+function card(lh,where){
+ const c=C[lh.c],h=head(lh);
+ if(st.v==='1')return `<aside class="v1"><span class="play">${play}</span><div><p class="t">${h}: ${a(c.url,c.title)}</p><p class="d">${c.det} · on training.sammancoaching.org</p></div></aside>`;
+ if(st.v==='2')return `<aside class="panel v2">${a(c.url,vt(`<img src="${c.img}" alt="${c.title} course" loading="lazy">`),'thumb')}<div>${st.e==='1'?`<p class="eyebrow">${h}</p>`:''}<h3>${c.title}</h3><p>${c.sum}</p><p class="d">${c.det}</p>${a(c.url,'Start the course '+ext,'btn btn--sm')}</div></aside>`;
+ return `<aside class="panel v3${where==='end'?' v3-end':''}">${a(c.url,vt(`<img src="${c.img}" alt="${c.title} course" loading="lazy">`))}<div class="body">${st.e==='1'?`<p class="eyebrow">${lh.same?'Free video course':'Related free video course'}</p>`:''}<h3>${c.title}</h3><ul><li>${play} Exercises to try yourself</li><li>${play} About an hour of self-study</li><li>${play} Free video course</li></ul>${a(c.url,'Start the course '+ext,'btn btn--sm')}</div></aside>`;
+}
+function renderPage(){
+ const lh=L.find(x=>x.k===st.l),intro=st.p==='intro';
+ let h=`<h1>${lh.title}</h1>`;
+ if(intro&&st.v==='3')h+=card(lh,'intro');
+ h+=lh.intro.map(p=>`<p>${p}</p>`).join('');
+ if(intro){ if(st.v!=='3')h+=card(lh,'intro');
+   if(lh.yt)h+=`<p class="yt">Prefer just the video? ${a(lh.yt,'Watch it on YouTube')}.</p>`;
+ } else if(lh.video)h+=`<p>${lh.video}</p>`;
+ h+=`<h2>Learning Goals</h2><ul>${lh.goals.map(g=>`<li>${g}</li>`).join('')}</ul>
+ <h2>Session Outline</h2><ul class="stub"><li>10 min connect</li><li>15 min concept</li><li>20 min do</li><li>10 min reflect</li></ul><div class="clear"></div>
+ <h3>Connect</h3><p class="stub">In pairs, … (facilitator's notes as today)</p>
+ <h3>Concept</h3><p class="stub">Demonstrate … (facilitator's notes as today)</p>
+ <h3>Concrete</h3><p class="stub">Have the group work in pairs or an ensemble … </p>
+ <h3>Conclusions</h3><p class="stub">Think about what we did today … </p>`;
+ if(!intro)h+=card(lh,'end');
+ h+=`<p class="meta" style="margin-top:1.5rem">Learning hour by ${lh.by}</p><div class="clear"></div>`;
+ document.getElementById('page').innerHTML=h;
+ document.getElementById('vdesc').textContent=VD[st.v];
+}
+function renderOther(){
+ const A=st.o==='a',H=st.o==='c';
+ const series=[['TDD: What it is and why you should care','Using TDD to write a Leap Years function','tdd'],['3 parts of a test','Benefits of Arrange - Act - Assert','aaa'],['Refactoring: What you need to know','Misconceptions about Refactoring','ref'],['Law of Demeter','Mending Law of Demeter Issues with Refactoring Tools','lod']];
+ let h=`<div class="mini"><p class="eyebrow">(a) learning_hours/series/learning_hours_with_video</p><h1 style="font-size:1.6rem;margin-top:.3rem">Learning hours with a video course</h1>
+ <p>Each of these learning hours is also a free, self-paced video course on ${a(T+U,'training.sammancoaching.org')}: short videos and exercises, about an hour in all. Take the course yourself, show the videos in your session, or use them as inspiration.</p>`;
+ h+=H?`<div class="grid3">${series.map(s=>{const c=C[s[2]];return `<div class="hcard"><a class="panel panel--interactive fcard" target="_blank" rel="noopener" href="${c.url}">${vt(`<img src="${c.img}" alt="" loading="lazy">`)}<div class="body"><h3>${c.title}</h3></div></a><div class="pop panel"><p>${c.sum}</p><p class="meta">${c.det}</p><p class="meta">Learning hour: ${a('#',s[1])}</p>${a(c.url,'Start the course '+ext,'btn btn--sm')}</div></div>`}).join('')}</div><p class="meta">Hover (or tab to) a card: the details lift above the page; nothing below moves.</p>`
+ :A?`<ul class="serieslist">${series.map(s=>`<li><b>${s[1]}</b> <span class="badge">${play} video course</span><span class="c">Course: ${a(C[s[2]].url,C[s[2]].title)} · ${C[s[2]].det.replace('Free · ','')} · ${a('#','facilitator\'s guide')}</span></li>`).join('')}</ul>`
+  :`<div class="grid2">${series.map(s=>{const c=C[s[2]];return `<a class="panel panel--interactive fcard" target="_blank" rel="noopener" href="${c.url}"><img src="${c.img}" alt="" loading="lazy"><div class="body"><h3>${c.title}</h3><p>${c.sum}</p><p class="meta">${c.det}</p></div></a>`}).join('')}</div><p class="meta">Facilitator's guides: ${series.map(s=>a('#',s[1])).join(' · ')}</p>`;
+ h+=`<p class="meta">Related companions: Vocabulary for Refactoring, Identify and Resolve Law of Demeter Violations.</p></div>`;
+ const topics=[['Test-Driven Development','/p/tdd','2 courses'],['Legacy Code','/p/legacy-code','2 courses'],['Object-Oriented Design','/p/ood','1 course']];
+ h+=`<div class="mini"><p class="eyebrow">(b) training/index · new section</p><h2>Self-paced video courses</h2>
+ <p>Free, self-paced versions of some of our learning hours: short videos with exercises you do on your own, about an hour each.</p>`;
+ h+=A?`<ul>${topics.map(t=>`<li>${a(T+t[1]+U,t[0])} <span class="meta">(${t[2]})</span></li>`).join('')}</ul><p>${a(T+U,'See all courses on training.sammancoaching.org '+ext,'btn btn--sm')}</p>`
+  :`<div class="topics">${topics.map(t=>`<a class="panel panel--interactive topic" target="_blank" rel="noopener" href="${T+t[1]+U}"><b>${t[0]}</b><span>${t[2]}</span></a>`).join('')}</div><p>${a(T+U,'Browse all courses '+ext,'btn btn--sm')}</p>`;
+ h+=`</div>`;
+ const list=[['Using TDD to write a Leap Years function',C.tdd.url],['Using TDD to write a Fizzbuzz function'],['Benefits of Arrange - Act - Assert',C.aaa.url],['Misconceptions about Refactoring',C.ref.url],['Vocabulary for Refactoring',C.ref.url],['Introduction to Refactoring Golf']];
+ h+=`<div class="mini"><p class="eyebrow">(c) learning hour listing (by theme, kata, author)</p><h2>Learning hours by theme</h2><ul>${list.map(x=>`<li>${a('#',x[0])}${x[1]?(A?` <a class="badge" target="_blank" rel="noopener" href="${x[1]}" title="Free video course">${play} video course</a>`:` <a target="_blank" rel="noopener" href="${x[1]}" title="Free video course" aria-label="Free video course" class="badge" style="padding:3px 5px">${play}</a>`):''}</li>`).join('')}</ul>
+ ${A?'':'<p class="meta">'+play.replace('class="ico"','class="ico" style="vertical-align:-2px"')+' = has a free video course</p>'}</div>`;
+ h+=`<div class="mini"><p class="eyebrow">(d) theme page: learning_hours/small_steps (Emily's idea)</p><h2>Small Steps Learning Hours</h2>
+ <p>These learning hours are all about learning how to work incrementally. … key to successful TDD.</p>
+ <ul><li>${a('#','Using TDD to write a Leap Years function')}</li><li>${a('#','Using TDD to write a Fizzbuzz function')}</li><li>${a('#','Double-Loop TDD')}</li><li>…</li></ul>
+ ${A?`<p>Learning on your own? Try the free ${a(T+'/p/tdd'+U,'Test-Driven Development video courses '+ext)} on our training site.</p>`
+ :`<a class="panel panel--interactive topic" style="max-width:420px" target="_blank" rel="noopener" href="${T+'/p/tdd'+U}"><b>Learning on your own?</b><span>Free self-paced video courses on Test-Driven Development: short videos and exercises, about an hour each ${ext}</span></a>`}
+ <p class="meta">Theme → training site topic: Small Steps, Test Design → TDD · Legacy Code, Refactoring → Legacy Code · Testable Design → Object-Oriented Design. Other themes: no link.</p></div>`;
+ document.getElementById('other').innerHTML=h;
+ document.getElementById('odesc').textContent=OD[st.o];
+}
+const SS=[['Using TDD to write a Leap Years function','tdd'],['Design in the Red step'],['Example-guided design'],['Golden Rule of TDD'],['Selecting and ordering test cases'],['TDD cycles'],['Test Order'],['Fake It Til You Make It'],['Iterative or Incremental'],['Fluency with TDD'],['TDD with a list'],['Make a test list'],['Take Smaller Steps'],['Triangulation'],['Slicing a task using ZOMBIES'],['Adding Behavior Instead Of Breaking Behavior']];
+const TD={none:'Only the plain list, then the link to browse all TDD courses on the training site. No individual courses on theme pages.',above:'A short "Also a free video course" strip of compact course cards above the plain list.',below:'The same strip, placed after the plain list.',inline:'The course-linked learning hour is highlighted in place in the list, with a small thumbnail. Hover or focus it for the course details.'};
+function pop(c,lh){return `<div class="pop panel"><p>${c.sum}</p><p class="meta">${c.det}</p><p class="meta">Learning hour: ${a('#',lh)}</p>${a(c.url,'Start the course '+ext,'btn btn--sm')}</div>`}
+function renderTheme(){
+ const m=st.m,withC=SS.filter(x=>x[1]);
+ const strip=`<div class="strip"><h3>Also a free video course</h3><div class="grid3">${withC.map(x=>{const c=C[x[1]];return `<div class="hcard"><a class="panel panel--interactive fcard" target="_blank" rel="noopener" href="${c.url}">${vt(`<img src="${c.img}" alt="" loading="lazy">`)}<div class="body"><h3>${c.title}</h3></div></a>${pop(c,x[0])}</div>`}).join('')}</div></div>`;
+ const li=x=>{if(m==='inline'&&x[1]){const c=C[x[1]];return `<li class="hl"><div class="hcard hrow"><a class="panel panel--interactive fcard" target="_blank" rel="noopener" href="#">${vt(`<img src="${c.img}" alt="" loading="lazy">`)}<h3>${x[0]}</h3></a><div class="pop panel"><p>${c.sum}</p><p class="meta">${c.det}</p><p class="meta">Video course: ${a(c.url,c.title)}</p>${a(c.url,'Start the course '+ext,'btn btn--sm')}</div></div></li>`}return `<li>${a('#',x[0])}</li>`};
+ const td=T+'/p/tdd'+U;
+ let h=`<h1>Small Steps Learning Hours</h1><p>These learning hours are all about learning how to work incrementally. Instead of writing all the tests all the implementation first, we work with both together piece by piece. This way of dividing our time and working iteratively and incrementally on both code and tests is key to successful TDD.</p>
+ <h2>Small Steps - Iterative and Incremental</h2>${m==='above'?strip:''}<ul class="tlist">${SS.map(li).join('')}</ul>${m==='below'?strip:''}
+ <a class="panel panel--interactive v2 tdtile" target="_blank" rel="noopener" href="${td}"><span class="vt"><img src="${C.tdd.img}" alt="" loading="lazy"></span><div><h3>Learning on your own?</h3><p>Self-paced video courses on Test-Driven Development: short videos and exercises you do yourself, about an hour each.</p><span class="btn btn--sm">Browse the TDD courses ${ext}</span></div></a>`;
+ document.getElementById('theme').innerHTML=h;
+ if(st.q==='above'){const r=document.getElementById('theme'),t=r.querySelector('.tdtile');r.insertBefore(t,r.querySelector('h2'));t.style.margin='0 0 1.25rem'}
+ document.getElementById('tdesc').textContent=TD[m];
+}
+const segL=document.getElementById('segL');
+segL.innerHTML=L.map((x,i)=>`<button data-l="${x.k}" aria-pressed="${i===0}">${x.label}</button>`).join('');
+function wire(id,key,fn){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset[key];for(const o of e.currentTarget.children)o.setAttribute('aria-pressed',o===b);fn()})}
+wire('segV','v',renderPage);wire('segL','l',renderPage);wire('segP','p',renderPage);wire('segE','e',renderPage);wire('segO','o',renderOther);wire('segM','m',renderTheme);wire('segQ','q',renderTheme);const syncY=()=>{['segY','segY2'].forEach(id=>{for(const b of document.getElementById(id).children)b.setAttribute('aria-pressed',b.dataset.y===st.y)});renderPage();renderTheme()};wire('segY2','y',syncY);wire('segY','y',syncY);
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
+ document.getElementById('tab-lh').hidden=b.dataset.tab!=='lh';document.getElementById('tab-other').hidden=b.dataset.tab!=='other';document.getElementById('tab-theme').hidden=b.dataset.tab!=='theme';});
+renderPage();renderOther();renderTheme();
+</script>
+</body>
+</html>

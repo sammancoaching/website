@@ -1,0 +1,17 @@
+{%- comment -%} Compact card for a page that lists video courses. Hovering or tabbing to it opens the details below it, above the page. Needs `key`, naming an entry in _data/video_courses.yml; links every learning hour whose `video_course` is that key. {%- endcomment -%}
+{%- assign course = site.data.video_courses[include.key] -%}
+{%- assign learning_hours = site.learning_hours | where: "video_course", include.key -%}
+<div class="video-course-hover-card">
+<a class="panel panel--interactive video-course-hover-card__link" href="{{ course.url }}" target="_blank" rel="noopener">
+<span class="video-course-thumbnail"><img src="{{ course.image }}" alt="" loading="lazy">{% include video_course_badge.html %}</span>
+<h2 class="video-course-hover-card__title">{{ course.title }}</h2>
+</a>
+<div class="panel video-course-hover-card__details">
+<p>{{ course.summary }}</p>
+<p class="text-muted">{{ course.details }}</p>
+{%- for learning_hour in learning_hours %}
+<p class="text-muted">Learning hour: <a href="{{ learning_hour.url }}">{{ learning_hour.title }}</a></p>
+{%- endfor %}
+<a class="btn btn--sm" href="{{ course.url }}" target="_blank" rel="noopener">Start the course {% include video_course_external_link_icon.html %}</a>
+</div>
+</div>

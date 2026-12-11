@@ -1,0 +1,14 @@
+{%- comment -%} "Learning on your own?" box linking a learning hour theme to its topic page on the training site. Needs `theme`, naming an entry in _data/themes.yml; shows nothing unless that theme has a `video_course_topic` in _data/video_course_topics.yml. {%- endcomment -%}
+{%- assign theme = site.data.themes | where: "name", include.theme | first -%}
+{%- assign topic = site.data.video_course_topics[theme.video_course_topic] -%}
+{%- if topic -%}
+{%- assign thumbnail = topic.thumbnail | default: site.data.video_courses[topic.first_course].image -%}
+<a class="panel panel--interactive video-course-topic-box" href="{{ topic.url }}" target="_blank" rel="noopener">
+<span class="video-course-thumbnail video-course-topic-box__thumbnail"><img src="{{ thumbnail }}" alt="" loading="lazy"></span>
+<div class="video-course-topic-box__body">
+<h2 class="video-course-topic-box__title">Learning on your own?</h2>
+<p>Self-paced video courses on {{ topic.title }}: short videos and exercises you do yourself, about an hour each.</p>
+<span class="btn btn--sm">Browse the {{ topic.short_title }} courses {% include video_course_external_link_icon.html %}</span>
+</div>
+</a>
+{%- endif -%}

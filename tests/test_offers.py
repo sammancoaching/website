@@ -2,13 +2,7 @@ from pathlib import Path
 
 import yaml
 
-from built_site import SITE
-
-
-def read_page(relative_path):
-    page_path = SITE / relative_path
-    assert page_path.exists(), f"{page_path} was not generated. Run 'bundle exec jekyll build -d {SITE}' first."
-    return page_path.read_text(encoding="utf-8")
+from built_site import read_page
 
 
 def load_coaching_offers():

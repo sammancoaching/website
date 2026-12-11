@@ -73,6 +73,7 @@ $dark-mode-follows-os: false;
   --color-rule: rgba(23, 64, 100, 0.35);           // horizontal rules, e.g. the footer divider
   --color-border-strong: var(--brand-dark-blue);
   --shadow-raised: 0 4px 12px rgba(23, 64, 100, 0.15);
+  --shadow-floating: 0 12px 32px rgba(23, 64, 100, 0.28); // layers that open above the page
 
   --color-link: var(--brand-dark-blue);
   --color-link-hover: var(--brand-coral);
@@ -99,6 +100,9 @@ $dark-mode-follows-os: false;
   --color-code-bg: #f6f8fa;
   --color-quote-border: var(--brand-light-blue);
 
+  --color-overlay-bg: rgba(15, 37, 55, 0.85);     // labels laid over photos, the same in both themes
+  --color-on-overlay: #fff;
+
   --color-success-bg: #d1f7d1;
   --color-success-border: #a8dba8;
   --color-success-text: #155724;
@@ -122,6 +126,7 @@ $dark-mode-follows-os: false;
   --color-rule: rgba(162, 195, 221, 0.35);
   --color-border-strong: var(--brand-light-blue);
   --shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.5);
 
   --color-link: var(--brand-light-blue);
   --color-link-hover: var(--brand-coral);

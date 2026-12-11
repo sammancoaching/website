@@ -1,19 +1,24 @@
 - name: small_steps
   title: Small Steps - Iterative and Incremental
+  video_course_topic: tdd
 - name: test_design
   title: Test Design
+  video_course_topic: tdd
 - name: test_doubles
   title: Test Doubles
 - name: testable_design
   title: Testable Agile Design
+  video_course_topic: ood
 - name: refactoring
   title: Refactoring
+  video_course_topic: legacy-code
 - name: agentic_engineering
   title: Agentic Engineering
 - name: code_reading
   title: Code Reading
 - name: legacy
   title: Legacy Code
+  video_course_topic: legacy-code
 - name: architecture
   title: Architecture
 - name: bdd

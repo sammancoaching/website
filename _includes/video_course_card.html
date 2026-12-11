@@ -1,0 +1,19 @@
+{%- comment -%} Side panel linking a learning hour to its video course. Needs `video_course` in the page's front matter, naming an entry in _data/video_courses.yml. {%- endcomment -%}
+{%- assign course = site.data.video_courses[page.video_course] -%}
+{%- capture play_icon -%}{% include video_course_play_icon.html %}{%- endcapture -%}
+{%- capture external_link_icon -%}{% include video_course_external_link_icon.html %}{%- endcapture -%}
+<aside class="panel video-course-panel">
+<a class="video-course-thumbnail" href="{{ course.url }}" target="_blank" rel="noopener">
+<img src="{{ course.image }}" alt="{{ course.title }} course" loading="lazy">
+{% include video_course_badge.html %}
+</a>
+<div class="video-course-panel__body">
+<h3 class="video-course-panel__title">{{ course.title }}</h3>
+<ul class="video-course-panel__highlights">
+<li>{{ play_icon }} Exercises to try yourself</li>
+<li>{{ play_icon }} About an hour of self-study</li>
+<li>{{ play_icon }} Free video course</li>
+</ul>
+<a class="btn btn--sm video-course-panel__button" href="{{ course.url }}" target="_blank" rel="noopener">Start the course {{ external_link_icon }}</a>
+</div>
+</aside>

@@ -5,14 +5,15 @@ kata: tennis
 difficulty: 1
 author: emilybache
 tags:  refactoring
+video_course: refactoring-basics
 ---
 
 
 # Misconceptions about Refactoring
 
-In this session we talk about what refactoring is and why we do it. We work on improving some names to improve readability.
+{% include video_course_card.html %}
 
-There is a video on Emily Bache's YouTube channel which shows a variant on this learning hour: ["Refactoring, what you need to know"](https://youtu.be/K7xSsNpeM8I)
+In this session we talk about what refactoring is and why we do it. We work on improving some names to improve readability.
 
 ## Learning Goals
 
