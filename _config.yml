@@ -113,6 +113,16 @@ exclude:
   - .pytest_cache
   - .approval_tests_temp
   - junit-reports
+  - credentials.txt
+  - deploy.py
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - .idea
+  - .junie
+  - .github
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
