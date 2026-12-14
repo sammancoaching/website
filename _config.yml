@@ -118,7 +118,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - LICENSE
   - .idea
   - .junie
   - .github
