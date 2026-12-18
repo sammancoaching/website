@@ -16,6 +16,19 @@ jobs:
         docker run \
         -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
         jekyll/builder:latest /bin/bash -c "chmod -R 777 /srv/jekyll && bundle install && bundle exec jekyll build --future"
+    - name: Put the database password into the built config (never committed)
+      env:
+        DB_PASSWORD: '${{ secrets.DB_PASSWORD }}'
+      run: |
+        # _site was written by the jekyll container (root), so make the folder writable first
+        sudo chmod -R a+w _site/private || true
+        python3 - <<'EOF'
+        import os
+        path = "_site/private/db_config.php"
+        if os.path.exists(path):
+            text = open(path).read()
+            open(path, "w").write(text.replace("PASTE FROM YOUR PASSWORD MANAGER", os.environ["DB_PASSWORD"]))
+        EOF
     - name: Deploy to ftp server
       env:
         FTP_USER: '${{ secrets.FTP_USER }}'
