@@ -107,6 +107,10 @@ defaults:
 #   - vendor/ruby/
 # Jekyll 4 adds the default list above to whatever is listed here.
 # Test output is excluded so a running `jekyll serve` doesn't rebuild on it.
+# Spike (PHP + MySQL check): Jekyll skips dotfiles unless included.
+include:
+  - private/.htaccess
+
 exclude:
   - _site_test
   - tests

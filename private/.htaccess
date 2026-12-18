@@ -1,0 +1,7 @@
+# Upload as web/private/.htaccess: blocks all web access to this folder.
+Require all denied
+# Older Apache (2.2) syntax, in case the host still uses it:
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
