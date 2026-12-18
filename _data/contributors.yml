@@ -78,6 +78,12 @@ peitor:
   affiliation: Beyond Agility
   member: yes
   member_since: 2026-01-20
+  headline: AI makes code cheap. Your team's habits decide what that is worth.
+  offers: [teams, organizations]
+  photo: assets/images/profiles/peter.jpg
+  additional_links:
+    - LinkedIn: https://www.linkedin.com/in/petergfader/
+    - YouTube: https://www.youtube.com/@PeterGfader
 gregorriegler:
   title: Gregor Riegler
   url: https://gregorriegler.com
