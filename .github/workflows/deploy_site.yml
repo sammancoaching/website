@@ -27,7 +27,7 @@ jobs:
         path = "_site/private/db_config.php"
         if os.path.exists(path):
             text = open(path).read()
-            open(path, "w").write(text.replace("PASTE FROM YOUR PASSWORD MANAGER", os.environ["DB_PASSWORD"]))
+            open(path, "w").write(text.replace("__DB_PASSWORD_REPLACED_BY_DEPLOY__", os.environ["DB_PASSWORD"]))
         EOF
     - name: Deploy to ftp server
       env:
